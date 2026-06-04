@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1.0">
+  <help_text>// Uncomment the following line to change the fontsize and font:
+// fontsize=15
+// fontfamily=SansSerif //possible: SansSerif,Serif,Monospaced
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+// Welcome to UMLet!
+//
+// Double-click on elements to add them to the diagram, or to copy them
+// Edit elements by modifying the text in this panel
+// Hold Ctrl to select multiple elements
+// Use Ctrl+mouse to select via lasso
+//
+// Use +/- or Ctrl+mouse wheel to zoom
+// Drag a whole relation at its central square icon
+//
+// Press Ctrl+C to copy the whole diagram to the system clipboard (then just paste it to, eg, Word)
+// Edit the files in the "palettes" directory to create your own element palettes
+//
+// Select "Custom Elements &gt; New..." to create new element types
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+
+// This text will be stored with each diagram;  use it for notes.</help_text>
+  <zoom_level>7</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>329</x>
+      <y>217</y>
+      <w>385</w>
+      <h>105</h>
+    </coordinates>
+    <panel_attributes>/Modelo::ContenidoAudiovisual/
+--
+-contar = 0: int
+-id: int
+-titulo: String
+-duracionEnMinutos: int
+-genero: String
+--
++ContenidoAudiovisual(String titulo, int duracionEnMinutos, String genero): ctor
++ContenidoAudiovisual(int id, String titulo, int duracionEnMinutos, String genero): ctor
++getTitulo(): String
++setTitulo(String titulo): void
++getDuracionEnMinutos(): int
++setDuracionEnMinutos(int duracionEnMinutos): void
++getGenero(): String
++setGenero(String genero): void
++getId(): int
++mostrarDetalles(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>322</x>
+      <y>7</y>
+      <w>210</w>
+      <h>84</h>
+    </coordinates>
+    <panel_attributes>Vista::MenuConsola
+--
+-inventario: List&lt;ContenidoAudiovisual&gt;
+-rutaArchivo: String
+-entrada: Scanner
+--
++MenuConsola(String rutaArchivo): ctor
++desplegarMenu(): void
+-mostrarCatalogo(): void
+-registrarPelicula(): void
+-registrarSerie(): void
+-registrarDocumental(): void
+-anexarTemporadaASerie(): void
+-buscarSeriePorId(int id): SerieDeTV
+-finalizarPrograma(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>749</x>
+      <y>231</y>
+      <w>273</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Modelo::Documental
+--
+-tema: String
+-detective: Investigador
+--
++Documental(String titulo, int duracionEnMinutos, String genero, String tema): ctor
++Documental(int id, String titulo, int duracionEnMinutos, String genero, String tema, Investigador detective): ctor
++getTema(): String
++setTema(String tema): void
++getDetective(): Investigador
++setDetective(Investigador investigador): void
++mostrarDetalles(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>0</x>
+      <y>238</y>
+      <w>287</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Modelo::Pelicula
+--
+-estudio: String
+-actorPrincipal: Actor
+--
++Pelicula(String titulo, int duracionEnMinutos, String genero, String estudio): ctor
++Pelicula(int id, String titulo, int duracionEnMinutos, String genero, String estudio, Actor actorPrincipal): ctor
++getEstudio(): String
++getActorPrincipal(): Actor
++setEstudio(String estudio): void
++setActorPrincipal(Actor actor): void
++mostrarDetalles(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>315</x>
+      <y>357</y>
+      <w>392</w>
+      <h>77</h>
+    </coordinates>
+    <panel_attributes>Modelo::SerieDeTV
+--
+-temporadas: int
+-listaTemporadas: List&lt;Temporada&gt;
+--
++SerieDeTV(String titulo, int duracionEnMinutos, String genero, int temporadas): ctor
++SerieDeTV(int id, String titulo, int duracionEnMinutos, String genero, int temporadas): ctor
++getTemporadas(): int
++setTemporadas(int temporadas): void
++getListaTemporadas(): List&lt;Temporada&gt;
++agregarTemporada(int numero, int episodios): void
++mostrarDetalles(): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>399</x>
+      <y>462</y>
+      <w>231</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>Modelo::Temporada
+--
+-numero: int
+-episodios: int
+--
++Temporada(int numero, int episodios): ctor
++getNumero(): int
++setNumero(int numero): void
++getEpisodios(): int
++setEpisodios(int episodios): void
++getInfo(): String
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>308</x>
+      <y>126</y>
+      <w>420</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Controlador::Controlador
+--
+--
++leerArchivo(String rutaArchivo): List&lt;ContenidoAudiovisual&gt;
+-limpiarCamposCSV(String linea): String[]
+-crearPeliculaDesdeCSV(String[] campos): Pelicula
+-crearSerieDesdeCSV(String[] campos): SerieDeTV
+-procesarTemporadasSerie(SerieDeTV serie, String datosTemporadas): void
+-crearDocumentalDesdeCSV(String[] campos): Documental
++guardarArchivo(String rutaArchivo, List&lt;ContenidoAudiovisual&gt; listaContenidos): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>112</x>
+      <y>336</y>
+      <w>154</w>
+      <h>91</h>
+    </coordinates>
+    <panel_attributes>Modelo::Actor
+--
+-nombre: String
+--
++Actor(String nombre): ctor
++getNombre(): String
++setNombre(String nombre): void
++toString(): String
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>798</x>
+      <y>336</y>
+      <w>189</w>
+      <h>91</h>
+    </coordinates>
+    <panel_attributes>Modelo::Investigador
+--
+-nombre: String
+--
++Investigador(String nombre): ctor
++getNombre(): String
++setNombre(String nombre): void
++toString(): String
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>581</x>
+      <y>7</y>
+      <w>119</w>
+      <h>49</h>
+    </coordinates>
+    <panel_attributes>Principal::Principal
+--
+--
++main(String[] args): void
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>511</x>
+      <y>315</y>
+      <w>21</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>707</x>
+      <y>259</y>
+      <w>56</w>
+      <h>21</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;60.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>280</x>
+      <y>259</y>
+      <w>63</w>
+      <h>21</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>70.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>511</x>
+      <y>189</y>
+      <w>21</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>427</x>
+      <y>84</y>
+      <w>21</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>525</x>
+      <y>21</y>
+      <w>70</w>
+      <h>42</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>80.0;10.0;10.0;40.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>175</x>
+      <y>301</y>
+      <w>21</w>
+      <h>49</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>504</x>
+      <y>427</y>
+      <w>21</w>
+      <h>49</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>889</x>
+      <y>294</y>
+      <w>21</w>
+      <h>56</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+</diagram>
